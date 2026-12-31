@@ -10,7 +10,7 @@ With the mod, it works:
 
 ![After: drag to Inspect, let go, and the Inspect window opens.](images/after.gif)
 
-Ultra compatible with UI Fixes.
+Very compatible with [Tyfon's UI Fixes](https://sp-mod.com/mod/1342/ui-fixes).
 
 ## Installation
 
