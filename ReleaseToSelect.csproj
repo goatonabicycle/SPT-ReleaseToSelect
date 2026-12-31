@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <AssemblyName>ReleaseToSelect</AssemblyName>
+    <RootNamespace>ReleaseToSelect</RootNamespace>
+    <!-- SPT install root. Override with: dotnet build -p:SPTPath=C:\SPT -->
+    <SPTPath Condition="'$(SPTPath)' == ''">$(MSBuildProjectDirectory)\..\..</SPTPath>
+  </PropertyGroup>
+
+  <!-- The game supplies every reference at runtime, so none are copied to the output. -->
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <Reference Include="$(SPTPath)\BepInEx\interop\Sirenix.Serialization.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\Assembly-CSharp.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\core\0Harmony.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\core\BepInEx.Core.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\core\Il2CppInterop.Runtime.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\Il2Cppmscorlib.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\UnityEngine.CoreModule.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\UnityEngine.InputLegacyModule.dll" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\UnityEngine.UI.dll" />
+  </ItemGroup>
+
+</Project>
