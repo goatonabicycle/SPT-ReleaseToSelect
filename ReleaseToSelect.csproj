@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <AssemblyName>ReleaseToSelect</AssemblyName>
     <RootNamespace>ReleaseToSelect</RootNamespace>
     <!-- SPT install root. Override with: dotnet build -p:SPTPath=C:\SPT -->

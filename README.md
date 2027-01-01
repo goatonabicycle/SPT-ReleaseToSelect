@@ -1,31 +1,19 @@
 # Release to Select
 
-**Drag to an entry in the right-click menu and let go to choose it.**
+Makes the right-click menu in SPT quicker to use.
 
-Without the mod, nothing happens:
+**Hold the mouse button, drag to an entry and let go to choose it**
 
-![Before: drag to Inspect, let go, and the menu just closes.](images/before.gif)
+![Before: the menu closes and nothing is chosen. After: Inspect opens.](images/drag.gif)
 
-With the mod, it works:
+**Drag off the menu by mistake and it stays open** (you can turn this off in the F12 menu)
 
-![After: drag to Inspect, let go, and the Inspect window opens.](images/after.gif)
+![Before: the menu closes. After: the menu stays open.](images/stay-open.gif)
 
-Very compatible with [Tyfon's UI Fixes](https://sp-mod.com/mod/1342/ui-fixes).
+**Right-click another item to open its menu straight away**
 
-## Installation
+![Before: the menu just closes. After: the other item's menu opens.](images/switch-item.gif)
 
-Extract the zip into your SPT folder.
+**Install:** extract the zip into your SPT folder. Built for SPT 5.0.1. Very compatible with [Tyfon's UI Fixes](https://sp-mod.com/mod/1342/ui-fixes).
 
-Built for SPT 5.0.1. You can turn the mod off in the F12 menu.
-
-## Building
-
-Needs the .NET 10 SDK and an SPT install that you have started once.
-
-```
-dotnet build -c Release -p:SPTPath=C:\SPT
-```
-
-## Licence
-
-MIT
+**Build:** `dotnet build -c Release -p:SPTPath=C:\SPT` (needs the .NET 10 SDK and an SPT install that you have started once)

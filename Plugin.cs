@@ -8,14 +8,17 @@ using UnityEngine.EventSystems;
 
 namespace ReleaseToSelect;
 
-[BepInPlugin("goatonabicycle.ReleaseToSelect", "goatonabicycle-ReleaseToSelect", "1.0.0")]
+[BepInPlugin("goatonabicycle.ReleaseToSelect", "goatonabicycle-ReleaseToSelect", "1.1.0")]
 public class Plugin : BasePlugin
 {
     internal static ConfigEntry<bool> Enabled = null!;
+    internal static ConfigEntry<bool> KeepOpen = null!;
 
     public override void Load()
     {
         Enabled = Config.Bind("General", "Enabled", true, "Turns the mod on or off.");
+        KeepOpen = Config.Bind("General", "Keep menu open if you miss", true,
+            "If you drag off the menu and let go, it stays open so you can try again.");
         Harmony.CreateAndPatchAll(typeof(ReleasePatches));
     }
 }
@@ -40,23 +43,39 @@ internal static class ReleasePatches
     // The menu closes itself in this Update when a mouse button is released, so this has to run before it.
     [HarmonyPatch(typeof(SimpleContextMenu), nameof(SimpleContextMenu.Update))]
     [HarmonyPrefix]
-    private static void BeforeMenuUpdate()
+    private static bool BeforeMenuUpdate()
     {
-        if (!Plugin.Enabled.Value) return;
+        if (!Plugin.Enabled.Value) return true;
         if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)) _pressed = Highlighted();
-        if (!Input.GetMouseButtonUp(0) && !Input.GetMouseButtonUp(1)) return;
+        if (!Input.GetMouseButtonUp(0) && !Input.GetMouseButtonUp(1)) return true;
 
         var target = Highlighted();
+        // Pressed on an entry, let go on nothing. Returning false skips the game's close.
+        // An entry that was already clicked is no longer shown, and then the menu must close.
+        if (target == null) return !(Plugin.KeepOpen.Value && _pressed != null && _pressed._shown);
+
+        var pressed = _pressed;
         // An open submenu has its own Update, so this runs twice. Only the first one may click.
         _hovered = null;
+        _pressed = null;
         // The game already handled a press and release on the same entry.
-        if (target == null || target == _pressed) return;
+        if (target == pressed) return true;
 
         // The button checks for itself whether it is greyed out.
         target._button.OnPointerClick(new PointerEventData(EventSystem.current)
         {
             button = PointerEventData.InputButton.Left
         });
+        return true;
+    }
+
+    // All items share one menu. If it is still open, it sees this same release and closes the new item's menu.
+    [HarmonyPatch(typeof(ItemUiContext), nameof(ItemUiContext.ShowContextMenu))]
+    [HarmonyPrefix]
+    private static void BeforeShowMenu(ItemUiContext __instance)
+    {
+        var menu = __instance.ContextMenu;
+        if (Plugin.Enabled.Value && menu.gameObject.activeSelf) menu.Close();
     }
 
     private static SimpleContextMenuButton? Highlighted()
