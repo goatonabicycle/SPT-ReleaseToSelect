@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 
 namespace ReleaseToSelect;
 
-[BepInPlugin("goatonabicycle.ReleaseToSelect", "goatonabicycle-ReleaseToSelect", "1.1.0")]
+[BepInPlugin("goatonabicycle.ReleaseToSelect", "goatonabicycle-ReleaseToSelect", "1.1.1")]
 public class Plugin : BasePlugin
 {
     internal static ConfigEntry<bool> Enabled = null!;
@@ -70,8 +70,10 @@ internal static class ReleasePatches
     }
 
     // All items share one menu. If it is still open, it sees this same release and closes the new item's menu.
+    // Other mods open the new menu in their own patch here. This has to run first, or it closes their menu.
     [HarmonyPatch(typeof(ItemUiContext), nameof(ItemUiContext.ShowContextMenu))]
     [HarmonyPrefix]
+    [HarmonyPriority(Priority.First)]
     private static void BeforeShowMenu(ItemUiContext __instance)
     {
         var menu = __instance.ContextMenu;
